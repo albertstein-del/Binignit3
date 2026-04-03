@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binignit Page</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fad0c4, #ffdde1);
+            background-size: 800% 800%;
+            animation: gradientMove 10s ease infinite;
+            overflow: hidden;
+        }@keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .container {
+        text-align: center;
+        background: rgba(255,255,255,0.9);
+        padding: 30px 40px;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    p {
+        font-size: 24px;
+        margin: 10px 0;
+        font-weight: bold;
+    }
+
+    .buttons {
+        margin-top: 20px;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin: 5px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .yes {
+        background-color: #4CAF50;
+        color: white;
+    }
+
+    .yes:hover {
+        background-color: #388E3C;
+    }
+
+    .no {
+        background-color: #f44336;
+        color: white;
+        position: absolute;
+    }
+
+    #result {
+        margin-top: 15px;
+        font-size: 26px;
+        font-weight: bold;
+        color: #333;
+    }
+</style>
+
+</head>
+<body>
+    <div class="container">
+        <p>Hi, naa moy binignit?</p><div class="buttons">
+        <button class="yes" onclick="yesClick()">Yes</button>
+        <button class="no" onclick="moveButton(this)">No</button>
+    </div>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function yesClick() {
+        document.getElementById("result").innerText = "Ngayo ko🤣";
+    }
+
+    function moveButton(button) {
+        const padding = 20;
+        const x = Math.random() * (window.innerWidth - button.offsetWidth - padding);
+        const y = Math.random() * (window.innerHeight - button.offsetHeight - padding);
+        button.style.left = x + "px";
+        button.style.top = y + "px";
+    }
+</script>
+
+</body>
+</html>
